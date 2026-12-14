@@ -181,7 +181,9 @@ ol.five{margin:0;padding-left:22px;display:grid;gap:10px}
 .gloss dt{font-weight:600}
 .gloss dd{margin:0}
 @media (max-width:520px){.gloss{grid-template-columns:1fr;gap:2px}.gloss dd{margin-bottom:10px}}
-ul.biblio{margin:0;padding-left:20px;display:grid;gap:8px;font-size:15px}
+ul.biblio{margin:0;padding-left:20px;display:grid;gap:10px;font-size:15px}
+.bdesc{display:block;font-weight:600}
+ul.biblio a{overflow-wrap:anywhere}
 @media print{
   nav.toc,#modCounter,.nextbox,.btn,.resetbar,header.top .lede{display:none !important}
   body{background:#fff;color:#000}
@@ -216,7 +218,7 @@ footer p{margin:0}
 <header class="top">
   <p class="kicker">Consultation d’aide méthodologique F2RSM Psy · auto-formation</p>
   <h1>« Mais ce n’est pas représentatif ! »</h1>
-  <p class="lede">Se défendre contre le réflexe de croire que seul le chiffre fait science, et comprendre ce qui fait la rigueur du qualitatif. Des repères pour commencer, dix exercices, puis une synthèse à garder. Comptez 10 à 15 minutes par module, soit environ deux heures au total ; ils peuvent se faire séparément et dans n’importe quel ordre.</p>
+  <p class="lede">Se défendre contre le réflexe de croire que seul le chiffre fait science, et comprendre ce qui fait la rigueur du qualitatif. Des repères pour commencer, dix exercices, puis une synthèse à garder. Comptez 10 à 15 minutes par module, soit environ deux heures au total, sans obligation de tout faire d’un coup : les modules peuvent se faire séparément et dans n’importe quel ordre.</p>
   <nav class="toc" aria-label="Modules">
     <a href="#reperes">0. Avant de commencer</a>
     <a href="#soutenance">1. La soutenance</a>
@@ -230,6 +232,7 @@ footer p{margin:0}
     <a href="#dit-observe">9. Dit, observé ou interprété ?</a>
     <a href="#concurrence">10. Deux lectures en concurrence</a>
     <a href="#synthese">Synthèse et ressources</a>
+    <a href="#glossaire">Glossaire</a>
   </nav>
   <p id="modCounter" aria-live="polite"></p>
 </header>
@@ -237,7 +240,7 @@ footer p{margin:0}
 <!-- MODULE 0 -->
 <section class="module" id="reperes" aria-labelledby="t0">
   <div class="note">
-    <p><strong>Vous ferez sans doute des erreurs, et c’est normal :</strong> les exercices sont faits pour cela. Chaque réponse, juste ou non, est suivie d’une explication qui vous guide, et vous pouvez réessayer autant que vous le souhaitez. Pas d’inquiétude : l’objectif n’est pas d’avoir tout juste, mais de vous familiariser peu à peu avec la démarche qualitative.</p>
+    <p><strong>Vous ferez sans doute des erreurs, et c’est normal :</strong> les exercices sont faits pour cela. Chaque réponse, juste ou non, est suivie d’une explication qui vous guide, et vous pouvez réessayer autant que vous le souhaitez. Pas d’inquiétude : l’objectif n’est pas d’avoir tout juste, mais de vous familiariser peu à peu avec la démarche qualitative. Un mot vous échappe ? Le glossaire est accessible à tout moment depuis le menu ci-dessus.</p>
   </div>
   <div class="modhead">
     <span class="modnum">Module 0</span>
@@ -390,6 +393,10 @@ footer p{margin:0}
       <p>Le contexte ne tranche pas pour autant : le patient a peut-être vraiment oublié. Il rend certaines lectures mieux fondées que d’autres. C’est pourquoi on code des passages assez longs, et pourquoi on garde le lien entre chaque interprétation et les passages qui la fondent.</p>
     </div>
   </div>
+  <div class="hidden" id="codeQsWrap" style="display:grid;gap:14px">
+    <p class="intro">Pour finir, deux questions pour vous entraîner aux bons réflexes de codage.</p>
+    <div class="mcqs" id="codeQs"></div>
+  </div>
 </section>
 
 <!-- MODULE 4 -->
@@ -441,10 +448,11 @@ footer p{margin:0}
   <div class="panel">
     <div class="dims" id="dims"></div>
     <div class="row">
-      <label for="nEnv">Effectif envisagé</label>
+      <label for="nEnv">Nombre d’entretiens que vous prévoyez</label>
       <input type="number" id="nEnv" min="1" max="200" value="12">
       <span class="ref">entretiens</span>
     </div>
+    <p class="ref" style="margin:0">À saisir vous-même : l’outil ne calcule pas ce nombre. Il vous aide à le justifier, dans l’ébauche ci-dessous.</p>
   </div>
   <div class="panel">
     <p class="speaker">Ce que disent vos réglages</p>
@@ -644,6 +652,8 @@ footer p{margin:0}
     <div class="row" id="printRow"><button class="btn ghost" id="printBtn" type="button">Imprimer cette synthèse</button></div>
   </div>
 
+  <div class="panel" id="bilan"></div>
+
   <div class="note">
     <p class="verdict">À retenir</p>
     <p>La validité est ce qu’on revendique ; la rigueur est ce qu’on fait pour la mériter. Autrement dit : la validité, c’est ce qu’on affirme de ses résultats ; la rigueur, c’est le travail qui permet de l’affirmer. Une analyse rigoureuse n’est pas une analyse que d’autres reproduiraient à l’identique, mais une analyse que le lecteur peut discuter et, au besoin, contester, parce qu’il voit comment elle a été faite. Encore faut-il qu’elle rende compte des données, qu’elle ne néglige pas ce qui la contredit et qu’elle n’affirme pas plus que ce que les données permettent.</p>
@@ -709,12 +719,31 @@ footer p{margin:0}
   </div>
 
   <div class="panel">
+    <h3>Concrètement : COREQ, publication et jury</h3>
+    <p style="margin:0"><strong>Utilisez une grille de compte rendu.</strong> Les revues en santé demandent souvent COREQ (pour les études par entretiens ou groupes de discussion) ou SRQR (pour l’ensemble des études qualitatives), et beaucoup de jurys l’attendent. Elle permet au lecteur de savoir ce que vous avez fait : c’est utile et légitime. En cas de doute sur les attentes de votre jury, demandez à votre direction de mémoire quelle grille est attendue.</p>
+    <p style="margin:0"><strong>Mais ne lui demandez pas de prouver la qualité de votre analyse.</strong> Dans votre partie « Méthode », décrivez aussi le travail réel : pourquoi ces personnes, comment votre analyse a été discutée et ce que cela a changé, quels cas ont résisté, ce que votre position a permis ou rendu difficile. C’est cela que le lecteur et le jury peuvent juger.</p>
+    <p style="margin:0">C’est l’équilibre que suggère Barbour (2001) : les grilles ne sont pas à rejeter, mais elles ne remplacent pas la réflexion qui fait la rigueur. Un même travail peut donc suivre la grille et montrer son raisonnement.</p>
+    <ul class="biblio">
+      <li>Tong, A., Sainsbury, P. &amp; Craig, J. (2007). « Consolidated criteria for reporting qualitative research (COREQ): a 32-item checklist for interviews and focus groups ». <em>International Journal for Quality in Health Care</em>, 19(6), 349-357. <a href="https://doi.org/10.1093/intqhc/mzm042">doi:10.1093/intqhc/mzm042</a> (en anglais)</li>
+      <li>Gedda, M. (2015). « Traduction française des lignes directrices COREQ pour l’écriture et la lecture des rapports de recherche qualitative ». <em>Kinésithérapie, la Revue</em>, 15(157), 50-54. <a href="https://doi.org/10.1016/j.kine.2014.11.005">doi:10.1016/j.kine.2014.11.005</a></li>
+      <li>O’Brien, B. C., Harris, I. B., Beckman, T. J., Reed, D. A. &amp; Cook, D. A. (2014). « Standards for Reporting Qualitative Research: a synthesis of recommendations » (SRQR). <em>Academic Medicine</em>, 89(9), 1245-1251. <a href="https://doi.org/10.1097/ACM.0000000000000388">doi:10.1097/ACM.0000000000000388</a> (en anglais)</li>
+    </ul>
+  </div>
+
+  <div class="note">
+    <p class="verdict">Et le choix d’une méthode d’analyse ?</p>
+    <p>Cet atelier porte sur la rigueur, quelle que soit la méthode. Il ne vous aide pas à choisir une méthode d’analyse (analyse thématique, théorisation ancrée, analyse phénoménologique…) : c’est une autre question, qui dépend de votre question de recherche, de votre terrain et du temps dont vous disposez. Pour la travailler, appuyez-vous sur votre direction de mémoire, sur les guides pratiques cités plus bas, ou sollicitez la consultation d’aide méthodologique.</p>
+  </div>
+
+  <div class="panel" id="glossaire">
     <h3>Glossaire</h3>
     <dl class="gloss">
       <dt>Cas négatif</dt><dd>Un cas qui contredit ou complique l’interprétation en cours, et qu’on cherche activement.</dd>
       <dt>Code</dt><dd>Une courte formule qui résume ce qu’un passage exprime ou montre. Coder, c’est attribuer ces formules aux passages d’un entretien.</dd>
       <dt>Corpus</dt><dd>L’ensemble des entretiens, observations ou documents réunis pour une enquête.</dd>
+      <dt>COREQ</dt><dd>Une grille de 32 points à décrire quand on publie une étude qualitative par entretiens ou groupes de discussion (Tong et al., 2007). C’est un outil de compte rendu, pas une mesure de la qualité.</dd>
       <dt>Description dense</dt><dd>Une description détaillée de ce que les personnes font et de ce que cela signifie pour elles (l’expression, empruntée au philosophe Gilbert Ryle, a été popularisée par l’anthropologue Clifford Geertz).</dd>
+      <dt>Kappa</dt><dd>Un indicateur statistique de l’accord entre deux codeurs : à quel point ils attribuent les mêmes codes aux mêmes passages. Il ne dit pas si l’interprétation est juste.</dd>
       <dt>Matériau</dt><dd>Les données recueillies : transcriptions d’entretiens, notes d’observation, documents.</dd>
       <dt>Plausibilité</dt><dd>Dans cette approche, une interprétation solidement argumentée et ancrée dans les données, mais révisable.</dd>
       <dt>Pouvoir informationnel</dt><dd>L’information pertinente que contient un corpus pour la question posée : plus elle est grande, moins il faut de participants.</dd>
@@ -727,22 +756,28 @@ footer p{margin:0}
 
   <div class="panel">
     <h3>Pour aller plus loin</h3>
-    <p class="speaker">À lire, dans cet ordre</p>
+    <p class="speaker">Par où commencer</p>
     <ul class="biblio">
-      <li>Barbour, R. S. (2001). « Checklists for improving rigour in qualitative research: a case of the tail wagging the dog? ». <em>BMJ</em>, 322, 1115-1117. doi:10.1136/bmj.322.7294.1115 — À lire en premier : court, écrit pour le monde médical, il montre qu’une procédure cochée ne suffit pas à faire la rigueur.</li>
-      <li>Greenhalgh, T. &amp; Taylor, R. (1997). « Papers that go beyond numbers (qualitative research) ». <em>BMJ</em>, 315, 740-743. doi:10.1136/bmj.315.7110.740 — Une bonne entrée pour les soignants, à lire de façon critique : il présente encore l’analyse par plusieurs chercheurs comme un gain de validité.</li>
-      <li>Olivier de Sardan, J.-P. (2004). « La rigueur du qualitatif. L’anthropologie comme science empirique ». <em>EspacesTemps</em>, 84-86, 38-50. doi:10.3406/espat.2004.4237 — Pour franchir le pas vers les sciences sociales.</li>
-      <li>Gouirir, M. (1998). « L’observatrice, indigène ou invitée ? Enquêter dans un univers familier ». <em>Genèses</em>, 32, 110-126. doi:10.3406/genes.1998.1527 — Utile si vous enquêtez dans votre propre service ou un milieu que vous connaissez déjà.</li>
-      <li>Papinot, C. (2013). « Erreurs, biais, perturbations de l’observateur et autres “mauvais génies” des sciences sociales ». <em>SociologieS</em>. doi:10.4000/sociologies.4534 — Pour aller au bout de la critique de la notion de biais, exemples de terrain à l’appui.</li>
-      <li>Goffman, E. (1968 [1961]). <em>Asiles. Études sur la condition sociale des malades mentaux</em>. Paris : Minuit. — Un classique pour voir ce qu’une enquête de terrain peut révéler d’une institution de soin.</li>
-      <li>Malterud, K., Siersma, V. D. &amp; Guassora, A. D. (2016). « Sample size in qualitative interview studies: guided by information power ». <em>Qualitative Health Research</em>, 26(13), 1753-1760. doi:10.1177/1049732315617444 — Pour justifier la taille de son échantillon sans invoquer automatiquement la saturation.</li>
-      <li>Braun, V. &amp; Clarke, V. (2021). « To saturate or not to saturate? ». <em>Qualitative Research in Sport, Exercise and Health</em>, 13(2), 201-216. doi:10.1080/2159676X.2019.1704846 — Pour comprendre les limites de la saturation.</li>
-      <li>Becker, H. S. (2002). <em>Les ficelles du métier</em>. Paris : La Découverte. — Pour les plus curieux : des astuces concrètes pour penser son enquête.</li>
+      <li><span class="bdesc">Une procédure cochée ne suffit pas à faire la rigueur. Court (3 pages), écrit pour le monde médical. En anglais.</span> Barbour, R. S. (2001). « Checklists for improving rigour in qualitative research: a case of the tail wagging the dog? ». <em>BMJ</em>, 322, 1115-1117. <a href="https://doi.org/10.1136/bmj.322.7294.1115">doi:10.1136/bmj.322.7294.1115</a></li>
+      <li><span class="bdesc">Une bonne entrée pour les soignants, à lire de façon critique : il présente encore l’analyse par plusieurs chercheurs comme un gain de validité. En anglais.</span> Greenhalgh, T. &amp; Taylor, R. (1997). « Papers that go beyond numbers (qualitative research) ». <em>BMJ</em>, 315, 740-743. <a href="https://doi.org/10.1136/bmj.315.7110.740">doi:10.1136/bmj.315.7110.740</a></li>
+      <li><span class="bdesc">Pour franchir le pas vers les sciences sociales : ce qui fait la rigueur d’une enquête qualitative.</span> Olivier de Sardan, J.-P. (2004). « La rigueur du qualitatif. L’anthropologie comme science empirique ». <em>EspacesTemps</em>, 84-86, 38-50. <a href="https://doi.org/10.3406/espat.2004.4237">doi:10.3406/espat.2004.4237</a></li>
+      <li><span class="bdesc">Utile si vous enquêtez dans votre propre service ou un milieu que vous connaissez déjà.</span> Gouirir, M. (1998). « L’observatrice, indigène ou invitée ? Enquêter dans un univers familier ». <em>Genèses</em>, 32, 110-126. <a href="https://doi.org/10.3406/genes.1998.1527">doi:10.3406/genes.1998.1527</a></li>
+      <li><span class="bdesc">Pour aller au bout de la critique de la notion de biais, exemples de terrain à l’appui.</span> Papinot, C. (2013). « Erreurs, biais, perturbations de l’observateur et autres “mauvais génies” des sciences sociales ». <em>SociologieS</em>. <a href="https://doi.org/10.4000/sociologies.4534">doi:10.4000/sociologies.4534</a></li>
+      <li><span class="bdesc">Un classique pour voir ce qu’une enquête de terrain peut révéler d’une institution de soin.</span> Goffman, E. (1968 [1961]). <em>Asiles. Études sur la condition sociale des malades mentaux</em>. Paris : Minuit.</li>
+      <li><span class="bdesc">Pour justifier la taille de son échantillon sans invoquer automatiquement la saturation. En anglais.</span> Malterud, K., Siersma, V. D. &amp; Guassora, A. D. (2016). « Sample size in qualitative interview studies: guided by information power ». <em>Qualitative Health Research</em>, 26(13), 1753-1760. <a href="https://doi.org/10.1177/1049732315617444">doi:10.1177/1049732315617444</a></li>
+      <li><span class="bdesc">Pour comprendre les limites de la saturation. En anglais.</span> Braun, V. &amp; Clarke, V. (2021). « To saturate or not to saturate? ». <em>Qualitative Research in Sport, Exercise and Health</em>, 13(2), 201-216. <a href="https://doi.org/10.1080/2159676X.2019.1704846">doi:10.1080/2159676X.2019.1704846</a></li>
+      <li><span class="bdesc">Pour les plus curieux : des astuces concrètes pour penser son enquête.</span> Becker, H. S. (2002). <em>Les ficelles du métier</em>. Paris : La Découverte.</li>
+    </ul>
+    <p class="speaker">Des guides pratiques, en français</p>
+    <ul class="biblio">
+      <li><span class="bdesc">Un guide pas à pas pour mener une enquête par entretiens et observation, de la préparation à l’écriture.</span> Beaud, S. &amp; Weber, F. <em>Guide de l’enquête de terrain</em>. Paris : La Découverte (rééditions régulières depuis 1997).</li>
+      <li><span class="bdesc">Pour apprendre à analyser des entretiens, avec des méthodes détaillées et des exemples.</span> Paillé, P. &amp; Mucchielli, A. <em>L’analyse qualitative en sciences humaines et sociales</em>. Paris : Armand Colin (rééditions régulières depuis 2003).</li>
+      <li><span class="bdesc">Pour mener des entretiens qui laissent vraiment parler les personnes.</span> Kaufmann, J.-C. <em>L’entretien compréhensif</em>. Paris : Armand Colin (rééditions régulières depuis 1996).</li>
     </ul>
     <p class="speaker">Le cadre théorique, en clair</p>
     <ul class="biblio">
-      <li>Jean-Claude Passeron, <em>Le raisonnement sociologique</em> (Nathan, 1991 ; nouvelle édition, Albin Michel, 2006). Les sciences sociales ont leur propre régime de scientificité : elles visent une connaissance empiriquement fondée, sans pouvoir être réfutées par une expérience décisive, comme le demandait Popper.</li>
-      <li>Carlo Ginzburg, « Signes, traces, pistes », <em>Le Débat</em>, n° 6, 1980, p. 3-44. Un raisonnement qui remonte des indices à ce qui les a produits, rapproché notamment de la sémiologie médicale.</li>
+      <li><span class="bdesc">Les sciences sociales ont leur propre régime de scientificité : elles visent une connaissance empiriquement fondée, sans pouvoir être réfutées par une expérience décisive, comme le demandait Popper.</span> Passeron, J.-C. <em>Le raisonnement sociologique</em>. Paris : Nathan, 1991 ; nouvelle édition, Albin Michel, 2006.</li>
+      <li><span class="bdesc">Un raisonnement qui remonte des indices à ce qui les a produits, rapproché notamment de la sémiologie médicale.</span> Ginzburg, C. (1980). « Signes, traces, pistes ». <em>Le Débat</em>, 6, 3-44.</li>
     </ul>
   </div>
 </section>
@@ -806,12 +841,32 @@ footer p{margin:0}
     nextBoxes[sec.id] = box;
   });
 
+  /* ---------- Bilan : réponses du premier coup, gardées dans ce navigateur ---------- */
+  var TRACK_KEY = "atelier-pas-representatif-bilan-v1";
+  var track = {};
+  try { track = JSON.parse(localStorage.getItem(TRACK_KEY) || "{}") || {}; } catch (e) { track = {}; }
+  function saveTrack(){ try { localStorage.setItem(TRACK_KEY, JSON.stringify(track)); } catch (e) {} }
+  function rec(mod, key, good){
+    if (!mod) return;
+    var m = track[mod] || (track[mod] = {});
+    if (Object.prototype.hasOwnProperty.call(m, key)) return;
+    m[key] = good ? 1 : 0;
+    saveTrack();
+  }
+  function clearTrack(mod){ delete track[mod]; saveTrack(); }
+
   function markDone(id){
     if (nextBoxes[id]) nextBoxes[id].classList.remove("hidden");
   }
 
   function show(id){
-    if (ids.indexOf(id) < 0) id = ids[0];
+    var target = null;
+    if (ids.indexOf(id) < 0){
+      var t = id ? document.getElementById(id) : null;
+      var sec = t && t.closest ? t.closest("section.module") : null;
+      if (sec){ target = t; id = sec.id; } else { id = ids[0]; }
+    }
+    if (id === "synthese") renderBilan();
     sections.forEach(function(s){ s.classList.toggle("inactive", s.id !== id); });
     navLinks.forEach(function(a){
       if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "true");
@@ -820,6 +875,7 @@ footer p{margin:0}
     var counter = document.getElementById("modCounter");
     var mn = document.getElementById(id).querySelector(".modnum");
     if (counter) counter.textContent = (id === "synthese") ? "Synthèse et ressources" : mn.textContent + " sur 10";
+    return target;
   }
 
   function go(id){
@@ -829,8 +885,8 @@ footer p{margin:0}
   }
 
   window.addEventListener("hashchange", function(){
-    show(location.hash.slice(1));
-    window.scrollTo(0, 0);
+    var t = show(location.hash.slice(1));
+    if (t) t.scrollIntoView({block: "start"}); else window.scrollTo(0, 0);
   });
 
   /* ---------- Module 1 : soutenance ---------- */
@@ -916,6 +972,7 @@ footer p{margin:0}
     kappa: {
       who: "Le président du jury",
       q: "« Pourquoi n’y a-t-il pas eu de second codeur ? Pas de kappa ? »",
+      note: "Le kappa (de Cohen) est un indicateur statistique de l’accord entre deux codeurs : il mesure à quel point ils attribuent les mêmes codes aux mêmes passages, en tenant compte de l’accord qui serait dû au hasard.",
       opts: [
         {t: "Vous avez raison : sans second codeur, mon analyse n’est pas objective. J’aurais dû faire coder tous les entretiens par une autre personne.", k: "bad",
          f: "La réponse accepte l’idée que l’accord entre deux codeurs rendrait l’analyse objective. Le kappa mesure seulement si deux personnes posent les mêmes étiquettes sur les mêmes passages d’entretien. Il peut aider à vérifier qu’une grille de codage est claire. Mais deux personnes peuvent très bien s’accorder sur une lecture fausse : deux subjectivités ne font pas une objectivité. Ce qui rend une interprétation solide, c’est son lien avec les données, la recherche de ce qui la contredit et la possibilité, pour le lecteur, de la discuter.",
@@ -931,6 +988,7 @@ footer p{margin:0}
     coreq: {
       who: "Le président du jury",
       q: "« Avez-vous suivi une grille de compte rendu, comme COREQ ? »",
+      note: "COREQ est une liste de 32 points à décrire quand on publie une étude qualitative par entretiens ou groupes de discussion : qui a mené les entretiens, où, comment, combien de temps… (Tong et al., 2007). Une traduction française existe (Gedda, 2015).",
       opts: [
         {t: "Oui : j’ai renseigné les 32 items de la grille COREQ, ce qui garantit la qualité de mon étude.", k: "bad",
          f: "La réponse prend une grille de compte rendu pour un label de qualité. COREQ est une liste de 32 points à décrire quand on publie une étude par entretiens : qui les a menés, où, comment, combien de temps, etc. Elle aide le lecteur à savoir ce qui a été fait. Mais un item renseigné dit qu’une chose a été faite, pas qu’elle a été bien faite : on peut cocher « saturation atteinte » avec une analyse superficielle. La qualité se juge ailleurs : dans le lien entre les interprétations et les données.",
@@ -996,6 +1054,7 @@ footer p{margin:0}
     var wrap = el("div"); wrap.style.display = "grid"; wrap.style.gap = "14px";
     wrap.appendChild(el("p", "speaker", n.who));
     wrap.appendChild(el("p", "quote", n.q));
+    if (n.note) wrap.appendChild(el("p", "ref", n.note));
     var list = el("div", "choices");
     shuffle(n.opts).forEach(function(o){
       var b = el("button", "choice", o.t);
@@ -1003,6 +1062,7 @@ footer p{margin:0}
       b.addEventListener("click", function(){
         Array.prototype.forEach.call(list.children, function(c){ c.disabled = true; });
         b.classList.add("picked", o.k);
+        rec("soutenance", id, o.k === "good");
         if (id === "start") steps = (o.next === "transfer") ? 5 : 6;
         path.push(o.k);
         drawTrail();
@@ -1096,8 +1156,8 @@ footer p{margin:0}
      f: "Cela peut s’écrire. La phrase est affirmative, mais elle décrit ce qui s’est passé dans les situations étudiées (« chez les patients rencontrés »). Elle propose une explication : comment le silence retarde l’ajustement du traitement. Elle ne prétend pas que c’est toujours le cas, ni mesurer de combien."},
     {s: "Le silence sur l’arrêt est un facteur de risque de rechute.", ok: false,
      f: "« Facteur de risque » est un terme d’épidémiologie : il suppose d’avoir mesuré, sur un grand nombre de personnes, que le silence et la rechute vont ensemble plus souvent que par hasard. Douze entretiens ne le permettent pas. Le qualitatif peut en revanche décrire comment le silence retarde l’ajustement du traitement. Cette explication pourrait ensuite devenir une hypothèse, testée par une étude chiffrée."},
-    {s: "Chez les patients rencontrés, la logique du test apparaît après une période de stabilité.", ok: true,
-     f: "Cela peut s’écrire. La phrase dit dans quelles conditions une logique apparaît chez les personnes rencontrées : après une période où elles allaient bien. Comparez avec la première phrase de la série : il ne s’agit pas de dire combien de patients sont concernés, mais quand cette logique se manifeste."},
+    {s: "Chez les patients rencontrés, l’arrêt « pour voir », pour tester si l’on tient sans traitement, survient après une période où ils allaient bien.", ok: true,
+     f: "Cela peut s’écrire. La phrase dit dans quelles conditions cette façon d’arrêter apparaît chez les personnes rencontrées : après une période où elles allaient bien. Comparez avec la première phrase de la série : il ne s’agit pas de dire combien de patients sont concernés, mais à quel moment ce type d’arrêt se manifeste."},
     {s: "Aucun patient n’a parlé d’argent : le coût du traitement ne joue donc aucun rôle dans l’arrêt.", ok: false,
      f: "La première moitié est juste : ce motif n’est pas apparu dans les entretiens. La seconde affirme beaucoup plus : que l’argent ne joue jamais aucun rôle. Or l’absence d’un motif peut tenir au recrutement (des patients bien remboursés, par exemple) ou à la situation d’entretien (on parle peu d’argent à une soignante). On peut écrire que ce motif n’est pas apparu, et se demander pourquoi."},
     {s: "Il faut donc proposer des fenêtres thérapeutiques à tous les patients stabilisés.", ok: false,
@@ -1133,6 +1193,7 @@ footer p{margin:0}
         answered++;
         var correct = (val === item.ok);
         if (correct) right++;
+        rec("ecrire", item.s, correct);
         card.classList.add(item.ok ? "ok" : "ko");
         var fb = el("div", "feedback " + (correct ? "good" : "bad"));
         var v = el("p", "verdict");
@@ -1184,6 +1245,7 @@ footer p{margin:0}
   document.getElementById("showContext").addEventListener("click", function(){
     document.querySelectorAll("#transcript .hidden").forEach(function(n){ n.classList.remove("hidden"); });
     ctxComment.classList.remove("hidden");
+    document.getElementById("codeQsWrap").classList.remove("hidden");
     markDone("coder");
     document.getElementById("transcript").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
   });
@@ -1192,12 +1254,14 @@ footer p{margin:0}
     yoursEl.classList.add("hidden");
     codesEl.classList.add("hidden");
     ctxComment.classList.add("hidden");
+    document.getElementById("codeQsWrap").classList.add("hidden");
+    renderCodeQs();
     document.querySelectorAll("#transcript .context, #ctxLabel, #ctxLabel2").forEach(function(n){ n.classList.add("hidden"); });
     ta.focus();
   });
 
   /* ---------- Outil commun : question à choix commentée ---------- */
-  function makeMCQ(q, onDone){
+  function makeMCQ(q, onDone, mod){
     var box = el("div", "mcq");
     box.appendChild(el("p", "qq", q.q));
     var list = el("div", "choices");
@@ -1221,6 +1285,7 @@ footer p{margin:0}
         b.classList.add("picked", o.k);
         b.disabled = true;
         setAll(true);
+        rec(mod, q.q, o.k === "good");
         fbZone.innerHTML = "";
         fbZone.appendChild(feedbackFor(o));
         if (o.k !== "good"){
@@ -1256,6 +1321,36 @@ footer p{margin:0}
     box.appendChild(fbZone);
     return box;
   }
+
+  /* ---------- Module 3 : QCM de codage ---------- */
+  var codeQs = [
+    {q: "Parmi ces quatre codes proposés pour le passage, lequel dit déjà quelque chose de ce que fait le patient ?", opts: [
+      {t: "« Observance »", k: "bad",
+       f: "C’est une étiquette : elle range le passage dans une case (le patient prend-il son traitement ?), sans rien dire de ce qu’il fait ni de ce que cela signifie pour lui. C’est aussi un mot du vocabulaire soignant, pas du patient."},
+      {t: "« Relation au psychiatre »", k: "bad",
+       f: "C’est une étiquette : elle nomme le sujet abordé, mais ne dit pas ce qui se joue dans cette relation. Ce code ne prend aucun risque : il ne peut pas être faux, et c’est justement pour cela qu’il ne dit rien."},
+      {t: "« Oubli du traitement, lié au travail »", k: "mid",
+       f: "C’est une lecture au plus près des mots du patient, légitime comme première étape. Mais elle reprend « j’ai oublié » à la lettre, alors que le patient se corrige lui-même juste après : « je me suis dit, on va voir »."},
+      {t: "« Présenter l’arrêt comme un oubli plutôt que comme un choix »", k: "good",
+       f: "C’est la bonne réponse. Le code contient un verbe et une relation : il dit ce que le patient fait en parlant. Il prend un risque, puisqu’on pourrait se tromper, mais il s’appuie sur le passage : le patient dit « j’ai oublié », puis « je me suis dit, on va voir ». D’autres passages pourront le confirmer ou le corriger."}
+    ]},
+    {q: "Une collègue a codé le même passage autrement que vous. Que faites-vous ?", opts: [
+      {t: "Je garde le code de la personne la plus expérimentée.", k: "bad",
+       f: "L’expérience aide, mais elle ne tranche pas. Ce qui compte, c’est ce que chaque code permet de voir dans le passage, et s’il s’appuie sur ce qui a été dit."},
+      {t: "Nous demandons un troisième avis pour départager à la majorité.", k: "bad",
+       f: "Un vote ne dit pas quel code est le mieux fondé : trois personnes peuvent s’accorder sur une lecture discutable. Et on se prive de ce que le désaccord pouvait apprendre."},
+      {t: "Nous calculons un kappa pour savoir laquelle de nous deux a raison.", k: "bad",
+       f: "Le kappa mesure à quel point deux personnes posent les mêmes codes sur les mêmes passages. Il ne dit pas lequel des deux codes est juste : il ne départage personne."},
+      {t: "Nous revenons au passage pour voir ce que chaque code fait apparaître ; les deux peuvent être gardés s’ils éclairent des aspects différents.", k: "good",
+       f: "C’est la bonne réponse. Un désaccord n’est pas un échec : il oblige à revenir aux données et à préciser ce qu’on voit. Comme le montrent les trois lectures, un même passage peut recevoir plusieurs codes. C’est cette discussion, décrite dans la méthode, qui rend l’analyse vérifiable."}
+    ]}
+  ];
+  function renderCodeQs(){
+    var w = document.getElementById("codeQs");
+    w.innerHTML = "";
+    codeQs.forEach(function(q){ w.appendChild(makeMCQ(q, null, "coder")); });
+  }
+  renderCodeQs();
 
   /* ---------- Module 4 : la blouse ---------- */
   var posQs = [
@@ -1298,7 +1393,7 @@ footer p{margin:0}
   var posDone = 0;
   function renderPos(){
     posWrap.innerHTML = ""; posDone = 0;
-    posQs.forEach(function(q){ posWrap.appendChild(makeMCQ(q, function(){ posDone++; if (posDone === posQs.length) markDone("position"); })); });
+    posQs.forEach(function(q){ posWrap.appendChild(makeMCQ(q, function(){ posDone++; if (posDone === posQs.length) markDone("position"); }, "position")); });
   }
   renderPos();
   document.getElementById("posReset").addEventListener("click", function(){
@@ -1449,6 +1544,7 @@ footer p{margin:0}
           pAns++;
           var ok = (c[0] === item.c);
           if (ok) pRight++;
+          rec("produits", item.s, ok);
           card.classList.add(ok ? "ok" : "ko");
           var fb = el("div", "feedback " + (ok ? "good" : "bad"));
           var v = el("p", "verdict");
@@ -1494,7 +1590,7 @@ footer p{margin:0}
     document.getElementById("caseL").classList.remove("hidden");
     this.classList.add("hidden");
     negWrap.innerHTML = "";
-    negWrap.appendChild(makeMCQ(negQ, function(){ document.getElementById("reform").classList.remove("hidden"); }));
+    negWrap.appendChild(makeMCQ(negQ, function(){ document.getElementById("reform").classList.remove("hidden"); }, "cas-negatif"));
     negWrap.classList.remove("hidden");
   });
   document.getElementById("showModel").addEventListener("click", function(){
@@ -1539,6 +1635,7 @@ footer p{margin:0}
             ans++;
             var good = (c[0] === item.c);
             if (good) ok++;
+            rec(opt.track || opt.module, item.s, good);
             card.classList.add(good ? "ok" : "ko");
             var fb = el("div", "feedback " + (good ? "good" : "bad"));
             var v = el("p", "verdict");
@@ -1629,10 +1726,10 @@ footer p{margin:0}
      f: "La réponse paraît prudente, puisqu’elle refuse de trancher seul. Mais si votre collègue et vous tombez d’accord sur A, cela ne montre pas que A explique mieux les données que B : deux subjectivités ne font pas une objectivité. Discuter avec un collègue peut aider, surtout pour examiner vos désaccords. Mais ce qui fait avancer, c’est de revenir aux extraits : chercher ceux qui départagent les lectures, et ceux qui ne cadrent avec aucune."}
   ]};
   makeSorter({
-    list: "concList", score: "concScore", reset: "concReset",
+    list: "concList", score: "concScore", reset: "concReset", track: "concurrence",
     cats: [["a", "Soutient A"], ["b", "Soutient B"], ["both", "Ne départage pas"], ["other", "Ouvre une autre lecture"]],
     onReset: function(){ concQ.classList.add("hidden"); concQ.innerHTML = ""; },
-    onDone: function(){ concQ.innerHTML = ""; concQ.appendChild(makeMCQ(concFinal, function(){ markDone("concurrence"); })); concQ.classList.remove("hidden"); },
+    onDone: function(){ concQ.innerHTML = ""; concQ.appendChild(makeMCQ(concFinal, function(){ markDone("concurrence"); }, "concurrence")); concQ.classList.remove("hidden"); },
     items: [
       {who: "M. A.", s: "« Je voulais pas qu’il pense que je le prenais pas au sérieux. Il s’est donné du mal pour moi. »", c: "a",
        f: "Cet extrait soutient la lecture A. M. A. explique son silence par le souci de ne pas décevoir un psychiatre qui « s’est donné du mal » pour lui. C’est la relation qu’il cherche à préserver, sans aucune mention d’une sanction."},
@@ -1684,7 +1781,7 @@ footer p{margin:0}
   var m0Done = 0;
   function renderM0(){
     m0Wrap.innerHTML = ""; m0Done = 0;
-    m0Qs.forEach(function(q){ m0Wrap.appendChild(makeMCQ(q, function(){ m0Done++; if (m0Done === m0Qs.length) markDone("reperes"); })); });
+    m0Qs.forEach(function(q){ m0Wrap.appendChild(makeMCQ(q, function(){ m0Done++; if (m0Done === m0Qs.length) markDone("reperes"); }, "reperes")); });
   }
   renderM0();
   document.getElementById("m0Reset").addEventListener("click", function(){
@@ -1704,17 +1801,69 @@ footer p{margin:0}
      f: "La notoriété d’un auteur ne fait pas la valeur d’un résultat : c’est plutôt l’inverse, Goffman est reconnu parce que son concept s’est révélé utile pour comprendre bien d’autres institutions. En recherche, un résultat vaut par les arguments et les données qui le fondent, et chacun peut le discuter. Ce qui donne sa portée au travail de Goffman, c’est le concept d’institution totale et ce qu’il permet de comprendre ailleurs."}
   ]};
   var goffBox = document.getElementById("goffQ");
-  goffBox.appendChild(makeMCQ(goffQ));
+  goffBox.appendChild(makeMCQ(goffQ, null, "effectif"));
   document.getElementById("effReset").addEventListener("click", function(){
     dims.forEach(function(d){ dimState[d.id] = d.def; });
     nEnv.value = nEnv.defaultValue;
     document.getElementById("copyMsg").textContent = "";
     renderDims(); updateInfo();
     goffBox.innerHTML = "";
-    goffBox.appendChild(makeMCQ(goffQ));
+    goffBox.appendChild(makeMCQ(goffQ, null, "effectif"));
     document.getElementById("effectif").scrollIntoView({behavior: "auto", block: "start"});
   });
   markDone("synthese");
+
+  [["m0Reset","reperes"],["sceneReset","soutenance"],["sortReset","ecrire"],["codeReset","coder"],["posReset","position"],
+   ["effReset","effectif"],["prodReset","produits"],["negReset","cas-negatif"],["biaisReset","biais"],["ditReset","dit-observe"],["concReset","concurrence"]
+  ].forEach(function(p){ var b = document.getElementById(p[0]); if (b) b.addEventListener("click", function(){ clearTrack(p[1]); }); });
+
+  /* ---------- Synthèse : bilan personnalisé ---------- */
+  function renderBilan(){
+    var box = document.getElementById("bilan");
+    if (!box) return;
+    box.innerHTML = "";
+    box.appendChild(el("h3", null, "Votre bilan"));
+    var rows = [];
+    navLinks.forEach(function(a){
+      var id = a.getAttribute("href").slice(1);
+      var m = track[id];
+      if (!m) return;
+      var keys = Object.keys(m);
+      if (!keys.length) return;
+      var ok = keys.filter(function(k){ return m[k] === 1; }).length;
+      rows.push({id: id, title: a.textContent, n: keys.length, ok: ok, weak: ok / keys.length < 0.7});
+    });
+    if (!rows.length){
+      box.appendChild(el("p", null, "Vous n’avez encore répondu à aucune question. Votre bilan apparaîtra ici au fil des modules."));
+      return;
+    }
+    box.appendChild(el("p", "ref", "Pour chaque module commencé : les réponses justes du premier coup. Ce bilan reste enregistré dans ce navigateur seulement ; « Recommencer le module » remet le module à zéro."));
+    var wrapT = el("div", "tblwrap");
+    var t = el("table", "tbl");
+    var th = el("thead"); var hr = el("tr");
+    ["Module", "Justes du premier coup", ""].forEach(function(h){ var c = el("th", null, h); c.setAttribute("scope", "col"); hr.appendChild(c); });
+    th.appendChild(hr); t.appendChild(th);
+    var tb = el("tbody");
+    rows.forEach(function(r){
+      var tr = el("tr");
+      var a = el("a", null, r.title); a.href = "#" + r.id;
+      var td1 = el("td"); td1.appendChild(a); tr.appendChild(td1);
+      tr.appendChild(el("td", null, r.ok + " sur " + r.n));
+      var td3 = el("td");
+      if (r.weak) td3.appendChild(el("span", "arrow more", "À revoir"));
+      tr.appendChild(td3);
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb); wrapT.appendChild(t); box.appendChild(wrapT);
+    var weak = rows.filter(function(r){ return r.weak; });
+    box.appendChild(el("p", null, weak.length
+      ? "À revoir en priorité : relisez les explications de ces modules, puis refaites l’exercice. Les erreurs du premier coup sont normales : c’est en les comprenant qu’on progresse."
+      : "Aucun module à revoir pour l’instant : vos réflexes sont déjà bien installés."));
+    var clr = el("button", "linkbtn", "Effacer tout le bilan");
+    clr.type = "button";
+    clr.addEventListener("click", function(){ track = {}; saveTrack(); renderBilan(); });
+    var row = el("div", "acts"); row.appendChild(clr); box.appendChild(row);
+  }
 
   /* ---------- Synthèse : impression ---------- */
   var printRow = document.getElementById("printRow");
@@ -1727,7 +1876,8 @@ footer p{margin:0}
   }
 
 
-  show(location.hash.slice(1));
+  var startTarget = show(location.hash.slice(1));
+  if (startTarget) startTarget.scrollIntoView({block: "start"});
 })();
 </script>
 </body>
