@@ -809,6 +809,7 @@ footer p{margin:0}
   };
 
   sections.forEach(function(sec, i){
+    if (sec.id === "synthese") return; /* pas de bandeau de fin : on arrive aussi ici par le glossaire */
     var box = document.createElement("div");
     box.className = "nextbox hidden";
     var isLast = (i === sections.length - 1);
